@@ -1,0 +1,35 @@
+----------------CMD-------------------
+
+echo abc ddd hello abc yyy def hello | python mapper.py | python shuffle.py | python reducer.py
+
+echo abc ddd hello abc yyy def hello | python mapper.py | python shuffle.py | python reducer.py > result.txt
+
+python mapper.py -i input1.txt -o out1.txt
+type out1.txt
+
+python mapper.py -i input2.txt -o out2.txt
+type out2.txt
+
+python mapper.py -i input3.txt -o out3.txt
+type out3.txt
+
+python shuffle.py -i out_1.txt -i out_2.txt -i out_3.txt -o shuffled.txt
+type shuffled.txt
+
+python reducer.py -i shuffled.txt -o result.txt
+type result.txt
+
+
+----------------Power Sell-------------------
+python mapper.py -i input1.txt | Tee-Object mapper_out_1.txt
+python mapper.py -i input2.txt | Tee-Object mapper_out_2.txt
+python mapper.py -i input3.txt | Tee-Object mapper_out_3.txt
+
+python shuffle.py -i mapper_out_1.txt -i mapper_out_2.txt -i mapper_out_3.txt | Tee-Object shuffled.txt
+
+python reducer.py -i shuffled.txt | Tee-Object result.txt
+
+
+or 
+
+python mapper.py -i input.txt | python shuffle.py | python reducer.py > result.txt
